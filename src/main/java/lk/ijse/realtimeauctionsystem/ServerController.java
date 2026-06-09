@@ -1,12 +1,6 @@
 package lk.ijse.realtimeauctionsystem;
 
-import javafx.application.Platform;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -18,29 +12,19 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import static lk.ijse.realtimeauctionsystem.BidItemDetails.highestBid;
+import static lk.ijse.realtimeauctionsystem.BidItemDetails.itemName;
+import static lk.ijse.realtimeauctionsystem.BidItemDetails.highBidClientName;
+
+
 public class ServerController {
-//    @FXML
-//    private Button btnSend;
-//
-//    @FXML
-//    private Button btnDisconnect;
-//
-//    @FXML
-//    private Label lblHighestBid;
-//
-//    @FXML
-//    private Label lblName;
-//
-//    @FXML
-//    private TextArea txtArea;
-//
-//    @FXML
-//    private TextField txtField;
+
 
     public static ServerSocket serverSocket = null;
     public static final List<Socket> clients = new CopyOnWriteArrayList<>();
-    public static String highBidClientName = "";
-    public static double highestBid = 0;
+//    public static String highBidClientName = "";
+//    public static double highestBid = 5000;
+//    public static String itemName = "Vintage Watch";
 
 
 
@@ -49,12 +33,15 @@ public class ServerController {
             try {
                 serverSocket = new ServerSocket(6000);
 //                Platform.runLater(() -> txtArea.appendText("Server started...\n"));
-                System.out.println("Server started...\n");
+                System.out.println("[Auction Server Started --- Port 6000]");
+                System.out.println("[Item: ]"+itemName+" | Starting Price: LKR "+highestBid);
 
-                new Thread(()->{
-                    handleSendMassage(false);
-                });
 
+
+
+
+
+                System.out.println("debug");
                 while (true) {
                     Socket socket = serverSocket.accept();
                     clients.add(socket);
@@ -70,6 +57,9 @@ public class ServerController {
                 e.printStackTrace();
             }
         }).start();
+
+
+
     }
 
     private static void handleClient(Socket socket) {
@@ -99,6 +89,9 @@ public class ServerController {
 
                             broadcast("UPDATE:"+clientName+": "+clientBid,socket,true);
                             System.out.println("BID ACCEPTED -- "+clientName+" LKR "+clientBid+" new highest");
+                            handleSendMassage();
+
+
 
                         }
                     }
@@ -129,15 +122,16 @@ public class ServerController {
                     DataOutputStream out = new DataOutputStream(sender.getOutputStream());
                     out.writeUTF(message);
                     out.flush();
+                    System.out.println("debug");
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
 
                 return;
             }
-//            if (socket == sender) {
-//                continue; // Don't echo back to the sender
-//            }
+            if (socket == sender) {
+                continue; // Don't echo back to the sender
+            }
             synchronized (socket) {
                 try {
                     DataOutputStream out = new DataOutputStream(socket.getOutputStream());
@@ -152,25 +146,23 @@ public class ServerController {
     }
 
 
-    private static void handleSendMassage(boolean isStop) {
+    public static void handleSendMassage() {
         Scanner scanner = new Scanner(System.in);
+        System.out.println("Do you want to end Auction? Enter - END");
 
-        while (!isStop){
+
             System.out.println("Enter: ");
             String text = scanner.nextLine();
 
             if(text.equals("END")){
-                System.out.println();
-            }
+                System.out.println("[Auction Closed] Winner: "+highBidClientName+" -- LKR "+highestBid);
 
-            if (text != null && !text.trim().isEmpty()) {
-
-//            broadcast("Server: "+txtField.getText(), null); // null sender = server, send to all clients
-//            txtArea.appendText("Server: " + txtField.getText() + "\n");
-                System.out.println("Server: " + text + "\n");
+                highBidClientName = "";
+                highestBid = 0;
+            }else{
 
             }
-        }
+
 
     }
 

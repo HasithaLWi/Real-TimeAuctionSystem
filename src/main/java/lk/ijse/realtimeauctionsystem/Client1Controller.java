@@ -12,6 +12,9 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import static lk.ijse.realtimeauctionsystem.BidItemDetails.highestBid;
+import static lk.ijse.realtimeauctionsystem.BidItemDetails.itemName;
+import static lk.ijse.realtimeauctionsystem.BidItemDetails.highBidClientName;
 
 public class Client1Controller {
     @FXML
@@ -41,25 +44,29 @@ public class Client1Controller {
 
 
     public void initialize() {
-//        clientName = getClientNamme();
+        lblHighestBid.setText("Current Highest Bid "+highestBid);
+        lblName.setText(clientName);
 
         new Thread(() -> {
             try {
-                remoteSocket = new Socket("127.0.0.1", 12345);
+                remoteSocket = new Socket("127.0.0.1", 6000);
                 Platform.runLater(() -> {
                     txtArea.appendText("Connected to server...\n");
                 });
 
 
-                message = "JOIN:"+clientName;
-                handleSendMassage(null);
+                sentNameToServer();
 
 
 
                 dis = new DataInputStream(remoteSocket.getInputStream());
 
                 while (true) {
+
+
                     message = dis.readUTF();
+                    lblHighestBid.setText("Current Highest Bid "+highestBid);
+
 
                     final String receivedMsg = message;
                     Platform.runLater(() -> {
@@ -77,6 +84,17 @@ public class Client1Controller {
                 throw new RuntimeException(e);
             }
         }).start();
+    }
+
+    private void sentNameToServer(){
+        try{
+            dos = new DataOutputStream(remoteSocket.getOutputStream());
+            dos.writeUTF("JOIN:"+clientName);
+            dos.flush();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -97,9 +115,9 @@ public class Client1Controller {
             if (text != null && !text.trim().isEmpty()) {
 
                 Platform.runLater(()->{
-                    txtArea.appendText("your bid: "+text);
+                    txtArea.appendText("YOUR BID: "+text+"\n");
                 });
-                dos.writeUTF(clientName+": "+message);
+                dos.writeUTF("BID:"+text);
                 dos.flush();
             }
 
