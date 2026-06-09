@@ -63,7 +63,7 @@ public class Client1Controller {
 
 
                     message = dis.readUTF();
-                    lblHighestBid.setText("Current Highest Bid "+highestBid);
+//                    lblHighestBid.setText("Current Highest Bid "+highestBid);
 
 
                     final String receivedMsg = message;
