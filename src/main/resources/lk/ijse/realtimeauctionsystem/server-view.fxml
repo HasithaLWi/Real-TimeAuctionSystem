@@ -42,7 +42,7 @@
          </padding>
          <children>
             <TextField fx:id="txtField" HBox.hgrow="ALWAYS" />
-            <Button fx:id="btnBid" mnemonicParsing="false" text="BID" />
+            <Button fx:id="btnSend" mnemonicParsing="false" onAction="#handleSendMassage" text="BID" />
          </children>
       </HBox>
    </bottom>
