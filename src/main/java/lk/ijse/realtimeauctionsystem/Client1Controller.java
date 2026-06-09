@@ -8,13 +8,11 @@ import javafx.scene.control.*;
 
 import javax.swing.*;
 import java.io.*;
-import java.net.ServerSocket;
+
 import java.net.Socket;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
+
 import static lk.ijse.realtimeauctionsystem.BidItemDetails.highestBid;
-import static lk.ijse.realtimeauctionsystem.BidItemDetails.itemName;
-import static lk.ijse.realtimeauctionsystem.BidItemDetails.highBidClientName;
+
 
 public class Client1Controller {
     @FXML
@@ -75,7 +73,7 @@ public class Client1Controller {
 
                     if (message.startsWith("REJECTED:")) {
                         Platform.runLater(()->{
-                            txtArea.appendText(message);
+                            txtArea.appendText(message+"\n");
                         });
                     }
                 }
@@ -127,5 +125,10 @@ public class Client1Controller {
         }
 
         txtField.setText("");
+    }
+
+    @FXML
+    private void handleDisconnect(ActionEvent event){
+
     }
 }

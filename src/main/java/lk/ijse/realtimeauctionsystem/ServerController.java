@@ -159,7 +159,17 @@ public class ServerController {
 
                 highBidClientName = "";
                 highestBid = 0;
+                itemName ="";
+                try{
+//                    serverSocket.close();
+                    System.out.println("[Auction END...]");
+
+                } catch (Exception e) {
+//                    throw new RuntimeException(e);
+                }
+
             }else{
+                broadcast("[Auction Continue...]",new Socket(),true);
 
             }
 

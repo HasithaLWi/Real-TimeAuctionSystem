@@ -19,7 +19,7 @@
          <children>
             <Label fx:id="lblName" text="Name" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="btnDisconnect" mnemonicParsing="false" text="Disconnect" />
+            <Button fx:id="btnDisconnect" mnemonicParsing="false" onAction="#handleDisconnect" text="Disconnect" />
          </children>
       </HBox>
    </top>

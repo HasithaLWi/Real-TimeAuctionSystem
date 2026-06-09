@@ -19,6 +19,13 @@ public class ServerApplication extends Application {
         stage.setScene(scene);
         stage.show();
 
+        FXMLLoader fxmlLoader2 = new FXMLLoader(ServerApplication.class.getResource("client2-view.fxml"));
+        Stage stage2 = new Stage();
+        Scene scene2 = new Scene(fxmlLoader2.load(), 600, 400);
+        stage2.setTitle("Lakshan");
+        stage2.setScene(scene2);
+        stage2.show();
+
 
 
     }
